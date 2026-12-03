@@ -1,0 +1,9 @@
+[controller]
+control ansible_connection=local
+
+[loadbalancer]
+lb01 ansible_host=LB01_PUBLIC_IP ansible_user=ubuntu
+
+[webserver]
+app01 ansible_host=APP01_PUBLIC_IP ansible_user=ubuntu
+app02 ansible_host=APP02_PUBLIC_IP ansible_user=ubuntu

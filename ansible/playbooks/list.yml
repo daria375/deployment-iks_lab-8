@@ -1,0 +1,6 @@
+---
+- name: Execute ls command on all hosts
+  hosts: all
+  tasks:
+    - name: List files
+      command: ls

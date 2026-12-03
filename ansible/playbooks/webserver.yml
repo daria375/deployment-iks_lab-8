@@ -1,0 +1,42 @@
+---
+- name: Configure Apache web servers
+  hosts: webserver
+  become: yes
+
+  tasks:
+    - name: Install Apache
+      apt:
+        name: apache2
+        state: present
+        update_cache: yes
+
+    - name: Remove default Apache page
+      file:
+        path: /var/www/html/index.html
+        state: absent
+
+    - name: Create custom page for app01
+      copy:
+        content: "Server 1 - app01"
+        dest: /var/www/html/index.html
+      when: inventory_hostname == "app01"
+      notify: Restart Apache
+
+    - name: Create custom page for app02
+      copy:
+        content: "Server 2 - app02"
+        dest: /var/www/html/index.html
+      when: inventory_hostname == "app02"
+      notify: Restart Apache
+
+    - name: Start Apache
+      service:
+        name: apache2
+        state: started
+        enabled: yes
+
+  handlers:
+    - name: Restart Apache
+      service:
+        name: apache2
+        state: restarted

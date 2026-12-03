@@ -1,0 +1,12 @@
+upstream backend {
+    server {{ hostvars['app01']['ansible_default_ipv4']['address'] }};
+    server {{ hostvars['app02']['ansible_default_ipv4']['address'] }};
+}
+
+server {
+    listen 80;
+
+    location / {
+        proxy_pass http://backend;
+    }
+}

@@ -1,0 +1,2 @@
+admin_cidr     = "YOUR_PUBLIC_IP/32"
+public_key_path = "PATH_TO_YOUR_SSH_PUBLIC_KEY"
